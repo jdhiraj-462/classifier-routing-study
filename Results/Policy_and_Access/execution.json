@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "policy_rows": 1280,
+  "feature_rows": 480,
+  "provider_configurations": 40,
+  "local_gain_configurations": 120,
+  "seconds": 60.59135937690735,
+  "protocol_sha256": "f387ae307c0cefd5ddd01cb43abfd5ecdf5d29f320e8b87f90545bfdd39d0baf",
+  "source_sha256": "8483e611eedd5916e97558bd071bc2b16515664048d7ebc482a90725f2ea786b",
+  "scope": "Reconstructed rerun after loss of unsaved prior execution; not a new preregistered study or independent domain"
+}

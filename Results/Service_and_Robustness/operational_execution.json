@@ -1,0 +1,8 @@
+{
+  "rows": 5120,
+  "retained_prediction_configurations": 40,
+  "elapsed_s": 125.03657674789429,
+  "protocol_sha256": "6a14323d71a39edf561f34dc840d70f11ab3f8585c7407dbff24cf1313d9d8bf",
+  "source_sha256": "3b27528d97e17fc832b4d9d9e1c8e75753bd1180c3ec87619899cd49b3d648ee",
+  "scope": "New telemetry completion fits; retained predictor fits; simulated service times; no external data or deployment validation"
+}

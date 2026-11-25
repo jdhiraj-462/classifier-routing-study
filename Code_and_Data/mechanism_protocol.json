@@ -1,0 +1,223 @@
+{
+  "created_utc": "2026-10-10T17:10:49.569997+00:00",
+  "stage": "Third exploratory revision; fixed before new executions, after prior results and six supplied reports; not preregistration",
+  "tuning": {
+    "datasets": [
+      "digits",
+      "synthetic",
+      "dry_bean",
+      "wdbc"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pool": "heterogeneous",
+    "router_selection_split": ".7/.3 within original router split, stratified by label, seed 300+seed",
+    "candidates_per_family": 4,
+    "gain_grid": {
+      "max_depth": [
+        3,
+        6
+      ],
+      "min_samples_leaf": [
+        5,
+        15
+      ],
+      "n_estimators": 150
+    },
+    "correctness_grid": {
+      "max_leaf_nodes": [
+        7,
+        15
+      ],
+      "learning_rate": [
+        0.05,
+        0.1
+      ],
+      "max_iter": 150,
+      "min_samples_leaf": 15
+    },
+    "selection": "Highest held-out router assignment accuracy under common primary budget/capacity/availability; ties choose earlier candidate. Refit selected model on full router split; no test labels used in selection. Equal candidates, not equal wall time.",
+    "families": [
+      "gain_regression",
+      "pooled_correctness",
+      "independent_correctness"
+    ],
+    "local_alternatives": [
+      "restricted logistic",
+      "full logistic",
+      "full random forest 200 trees leaf2"
+    ]
+  },
+  "mechanism": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "pairs_per_seed": 256,
+    "capacities": [
+      1,
+      2
+    ],
+    "stationary_outage": [
+      0.1,
+      0.5
+    ],
+    "heartbeat_delay": [
+      0,
+      3
+    ],
+    "score_noise_sd": [
+      0,
+      0.15
+    ],
+    "complementarity": [
+      "redundant",
+      "specialized"
+    ],
+    "cost_scale": [
+      0,
+      0.05
+    ],
+    "failure_penalty": [
+      0,
+      0.1
+    ],
+    "transition_persistence": 0.6,
+    "gains_redundant": [
+      [
+        0.35,
+        0.3
+      ],
+      [
+        0.3,
+        0.3
+      ]
+    ],
+    "gains_specialized": [
+      [
+        0.35,
+        0.3
+      ],
+      [
+        0.3,
+        0
+      ]
+    ],
+    "local_correctness": 0.5,
+    "costs": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "policies": [
+      "blind_exact",
+      "prune_exact",
+      "prune_greedy",
+      "completion_exact"
+    ],
+    "utility": "Expected completed accuracy minus attempt charge and failed-attempt penalty; conditional gain and transition model known in this constructed experiment. Costs normalized utility units, not measured money.",
+    "common_random_numbers": true
+  },
+  "partner_subsets": {
+    "datasets": [
+      "digits",
+      "synthetic",
+      "dry_bean",
+      "wdbc"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "subsets": "all 7 nonempty subsets of 3 heterogeneous partners",
+    "total_capacity_fraction": 0.5,
+    "budget": 0.4,
+    "outage": 0.25,
+    "methods": [
+      "gain_flow",
+      "gain_greedy"
+    ],
+    "allocation": "floor(.5*n/subset_size) each; report actual rounded total; every subset retained"
+  },
+  "prototype": {
+    "transport": "Loopback HTTP JSON; three independent partner server processes and coordinator logic in load-generator process; partner outputs replay frozen held-out predictions",
+    "dataset": "digits heterogeneous seed0",
+    "rates_per_s": [
+      40,
+      160
+    ],
+    "heartbeat_seconds": [
+      0.02,
+      0.2
+    ],
+    "replicates": 3,
+    "phases_seconds": {
+      "warm": 0.5,
+      "baseline": 1,
+      "outage": 0.5,
+      "recovery": 1
+    },
+    "workers_per_partner": 2,
+    "admission_slots_per_partner": 8,
+    "service_delay_ms": [
+      15,
+      25,
+      35
+    ],
+    "deadline_ms": 100,
+    "outage_partner": 0,
+    "coordination_fault": "Separate process-kill probe for in-flight coordinator with caller timeout and local fallback",
+    "limitations": "Single-host controlled workload; service delays and outage injected, no real organizational/provider environment or authentication; timings descriptive"
+  }
+}

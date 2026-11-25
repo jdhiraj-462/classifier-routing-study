@@ -1,0 +1,16 @@
+{
+  "raw_rows": 13611,
+  "clean_rows": 13543,
+  "exact_full_row_duplicates_removed": 68,
+  "deduplication": "pandas.DataFrame.drop_duplicates over all 16 features and label before any split, retain first occurrence; no rounding or approximate matching",
+  "postclean_duplicate_feature_vectors": 0,
+  "raw_csv_sha256": "53bc1eb01fdaf11e42482c52d51c33522784870d584b1f03c651c2d20225d2cc",
+  "clean_feature_and_label_csv_sha256": "d025bb9d5d539f570615feaa7f1c8f59d70cf7d882b802ac1f1fc0075df1c5b8",
+  "split_hashes": "Results/Mechanisms_and_HTTP/clean_split_hashes.csv",
+  "original_protocol": "Code_and_Data/base_protocol.json",
+  "first_revision_protocol": "Code_and_Data/benchmark_protocol.json",
+  "full_deduplicated_replacement_protocol": "Code_and_Data/cleaned_benchmark_protocol.json",
+  "third_exploratory_protocol": "Code_and_Data/mechanism_protocol.json",
+  "prototype_only_preexecution_amendment": "Code_and_Data/http_protocol.json",
+  "history": "Earlier Dry Bean data contained duplicates; cleaned split membership differs, preventing a paired causal estimate of leakage bias. Current merged results use only the clean rerun."
+}

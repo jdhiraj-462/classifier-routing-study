@@ -1,0 +1,176 @@
+{
+  "status": "passed",
+  "checks": {
+    "operational.csv": {
+      "rows": 5120,
+      "max_difference": 0.0
+    },
+    "completion_calibration.csv": {
+      "rows": 320,
+      "max_difference": 0.0
+    }
+  },
+  "inputs": [
+    {
+      "path": "Results/Benchmark_Predictions/predictions_digits_heterogeneous_00.npz",
+      "sha256": "d1e3b5a52fa6b98cde53ebc4610d6c63c9d52c25862e85589a7072dcf2f9a390"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_digits_heterogeneous_01.npz",
+      "sha256": "6c802661b65b1b40fa18ee14f05bbcff81826fdeb00d43b91b8ed99e270f2b78"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_digits_heterogeneous_02.npz",
+      "sha256": "4dab9feca6d3249308308352058ce0a7663933bb6c7bb914a21b637ec33d1509"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_digits_heterogeneous_03.npz",
+      "sha256": "cbcdc2afa954b1c930a18f90e8ba16b8d0e492b8eb0c053d21a4075b27084d1f"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_digits_heterogeneous_04.npz",
+      "sha256": "294be64729f511eaa6ea220bda833ee00439a59e0e1f909b72cf2850e9f43e77"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_digits_heterogeneous_05.npz",
+      "sha256": "e5c39aef5f248c6ced9db288be500960deaca12bbbe0220619d799c185865d20"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_digits_heterogeneous_06.npz",
+      "sha256": "ce1eb8dde72b6479a5a21437ace8125c97613df6561ea01d01183302e199cb45"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_digits_heterogeneous_07.npz",
+      "sha256": "a660508c56ef8432470cf70afd86a806703ab3e358fa98210e0526e72e73b4dc"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_digits_heterogeneous_08.npz",
+      "sha256": "0cfb1147f486407315a2bf983c9cc8cfd9af255ca44590d7d0dffe94c7315101"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_digits_heterogeneous_09.npz",
+      "sha256": "db89ae13eb3694e17817e986d888ade22eb7f96b6c159c42978f3b7c75c1bf6d"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_synthetic_heterogeneous_00.npz",
+      "sha256": "f2b08d5985ba9d3f2f78c6d3b2701b8523371ead6637dbc1d393cd639c3bfe9c"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_synthetic_heterogeneous_01.npz",
+      "sha256": "9d5dc2627f2c9a72ffad2fc7262f608b0263c8407c0ded99dfbbdf24df439f88"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_synthetic_heterogeneous_02.npz",
+      "sha256": "08356be530a02e653445f390d9ddaaf6ad597b8f0bba0be6cbdd058e06c21e4c"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_synthetic_heterogeneous_03.npz",
+      "sha256": "31bd5abd6d43f2a70caa136b8eee73465ef37a99781016fe7e2afbdedaa3d354"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_synthetic_heterogeneous_04.npz",
+      "sha256": "0c2f382f8e7103a9ab434986870ce6e09d96cae7bd313a407133a48a30d66178"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_synthetic_heterogeneous_05.npz",
+      "sha256": "9d40efe8428faa1fdce637ac4b2a76f7066ab3be5251c4545bf65717768fbaa8"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_synthetic_heterogeneous_06.npz",
+      "sha256": "c6a4722b1df96612ef6b4b7b2e521f8e6c38b308e45d41db10ec6323a03bb8f8"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_synthetic_heterogeneous_07.npz",
+      "sha256": "8162d265849d6e6740bfae4fc07ebdb20ae5e55912de9d90af2aa8a565605fe4"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_synthetic_heterogeneous_08.npz",
+      "sha256": "454511a8b97a13f472aa1ff0097e9d009d02faeaec45b6fff01ddd51dda4753c"
+    },
+    {
+      "path": "Results/Benchmark_Predictions/predictions_synthetic_heterogeneous_09.npz",
+      "sha256": "ac72316ca7a12212ba8a9fef52615f8340eac5ec9bfb3d7fa95cc22cbbff0d7e"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_dry_bean_heterogeneous_00.npz",
+      "sha256": "b6e7e2f708f8a76c81436a9bbe0ba0992996e7d0352e2e427a19e23633e7f4b4"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_dry_bean_heterogeneous_01.npz",
+      "sha256": "7f5c0d85cdd2c928dd7e2d29641af343a22bce7e74dda36b3125643daf185631"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_dry_bean_heterogeneous_02.npz",
+      "sha256": "f7d0d94483872ea9619118f93f1816ee9c60ef79158eb1b4dcf4079022dc4dac"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_dry_bean_heterogeneous_03.npz",
+      "sha256": "e25edfd7a51cdbaa1a443ebc724dc9aab1603c3b7f6fd083b30c9db40f9312e8"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_dry_bean_heterogeneous_04.npz",
+      "sha256": "faa942720444f2b24d3af16b0b77961244eb2cab4e0bdf374a892f50cd554d8b"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_dry_bean_heterogeneous_05.npz",
+      "sha256": "ee0c530fde3a702dd5c64eaa2dc4a2cd4dda24eb745c12cb5794fbf2cf1e7487"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_dry_bean_heterogeneous_06.npz",
+      "sha256": "eb184ae2bca09533d473b641888a3d713b710c24a5a1296063a5be9573f3cbfd"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_dry_bean_heterogeneous_07.npz",
+      "sha256": "91a145943c8a8a0efba9af0d388fc17a5301556370a8c7c1c9d5626993c53152"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_dry_bean_heterogeneous_08.npz",
+      "sha256": "8910a67171f31003e683e91695e44e89932aa1ab113fb04bae035bfeedce09a6"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_dry_bean_heterogeneous_09.npz",
+      "sha256": "eac99af4bd8a7fa0fdf6542a22779b0d365314e17925950de199b5ba1c352f40"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_wdbc_heterogeneous_00.npz",
+      "sha256": "75b555959ea2ec69906b4413834111836ac842fc9cf4dc16c80ae7b2f8c4996e"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_wdbc_heterogeneous_01.npz",
+      "sha256": "9659ac178b99120f85ed7430b7e98c59a7974001b5a651042d83f1aa6980fe12"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_wdbc_heterogeneous_02.npz",
+      "sha256": "95cb12cfb090ef88e00cc12c5ac66caee2cc349f235ff0b5e3b2b06f05f490f7"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_wdbc_heterogeneous_03.npz",
+      "sha256": "bf01b8b50c1d22168996f40246b248c4ac47620ed4af8d3385180884d83f7f5c"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_wdbc_heterogeneous_04.npz",
+      "sha256": "fd89bfbe1d342a794426c338919f1d57f3dcc330352b4e180d7492b94b019ad0"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_wdbc_heterogeneous_05.npz",
+      "sha256": "840bac38115ed20e1272dc1805be76c39db09e73b96179a8c09298d082e61bb6"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_wdbc_heterogeneous_06.npz",
+      "sha256": "1dbaf4c1f3568c46e53f3ccd056b3f7adb54c6e82f43110488a218c826e3b714"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_wdbc_heterogeneous_07.npz",
+      "sha256": "56218dd3708bf2c75904c2dff0dca76663d7dc701971752fecc9c8ae0f544e6e"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_wdbc_heterogeneous_08.npz",
+      "sha256": "08eaee761decc1525f57f41bea7ce4319ad560086191c3fc7151cf1a9f690c81"
+    },
+    {
+      "path": "Results/Cleaned_Predictions/predictions_wdbc_heterogeneous_09.npz",
+      "sha256": "f8a270fe7b5a2ac4674b7c194a570265037bd4a222ef330da223011914f11f59"
+    }
+  ],
+  "scope": "Service events regenerated; retained fitted-classifier inputs explicitly declared; not independent researcher"
+}

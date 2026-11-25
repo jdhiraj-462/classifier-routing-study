@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-10",
+  "status": "Second revision protocol fixed after all prior results and reviewer report, before these new runs; not external preregistration",
+  "new_data": {
+    "datasets": [
+      "dry_bean_deduplicated",
+      "wdbc"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "pools": [
+      "svc",
+      "heterogeneous"
+    ],
+    "dry_bean": "Remove full-row duplicates before any split; all primary, diagnostics, sensitivity, service, and full-view runs replace Dry Bean in current reporting. Preserve historical results separately.",
+    "wdbc": "Third observed benchmark from sklearn 1.8; 569 rows, 30 columns, binary targets. Local view first 10 mean features, full view all 30. Same unchanged hyperparameters, splits, class-biased partner rule; third partner has no favored class in binary data. This is not clinical validation.",
+    "primary_rows": 800,
+    "sensitivity_rows": 1700,
+    "service_rows": 720,
+    "full_view_rows": 200,
+    "diagnostic_rows": 160
+  },
+  "service_stress": {
+    "datasets": [
+      "digits",
+      "synthetic",
+      "dry_bean",
+      "wdbc"
+    ],
+    "pool": "heterogeneous",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "views": [
+      "restricted",
+      "full"
+    ],
+    "delays": [
+      0,
+      3
+    ],
+    "methods": [
+      "gain_flow",
+      "gain_greedy",
+      "blind_flow"
+    ],
+    "regimes": {
+      "reference": {
+        "down": 0.1,
+        "up": 0.3,
+        "synchronized": false,
+        "backlog": 2,
+        "race": 0.2,
+        "deadline_ms": 100
+      },
+      "persistent": {
+        "down": 0.02,
+        "up": 0.06,
+        "synchronized": false,
+        "backlog": 2,
+        "race": 0.2,
+        "deadline_ms": 100
+      },
+      "rapid": {
+        "down": 0.25,
+        "up": 0.75,
+        "synchronized": false,
+        "backlog": 2,
+        "race": 0.2,
+        "deadline_ms": 100
+      },
+      "synchronized": {
+        "down": 0.1,
+        "up": 0.3,
+        "synchronized": true,
+        "backlog": 2,
+        "race": 0.2,
+        "deadline_ms": 100
+      },
+      "overload": {
+        "down": 0.1,
+        "up": 0.3,
+        "synchronized": false,
+        "backlog": 8,
+        "race": 0.5,
+        "deadline_ms": 50
+      }
+    },
+    "motivation": "Mechanism contrasts: equal stationary readiness .75 but different temporal persistence, common-mode outages, and combined overload. Parameters are designed stress conditions, not estimated operational measurements.",
+    "potential_event_seed": "900000+s, common uniform arrays within each dataset/seed across regimes, delays, views, and methods; inversion for Poisson backlog",
+    "unchanged": "Batch64, budget.4, capacity.25, static eligibility.25, two workers, lognormal job means[8,12,18] ms sigma.35, execution failure.05, ascending row admission, batch-reset queues, no retries.",
+    "rows": 4800,
+    "primary_contrast": "state_pp=accuracy(gain_flow)-accuracy(blind_flow); solver_pp=accuracy(gain_flow)-accuracy(gain_greedy); gap_pp=state_pp-solver_pp. Report per dataset/view/regime/delay and signs, no pooled population inference.",
+    "scope": "Compares observation, not perfect reservation knowledge. Stale or rapidly changing state can make state_pp negative."
+  }
+}

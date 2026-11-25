@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "reconstructed_rows": 1760,
+  "maximum_error": 1.4210854715202004e-14,
+  "split_disjointness": true,
+  "decomposition_identity": true
+}

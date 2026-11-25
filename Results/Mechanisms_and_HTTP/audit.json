@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "conditional_mechanism_rows_recomputed": 10240,
+  "tuned_and_local_rows_recomputed": 240,
+  "prototype_requests_checked": 5480,
+  "prototype_fallbacks_exact": 2308,
+  "prototype_partner_results_matched": 2528,
+  "prototype_trials_drained": 12,
+  "interpretation": "Internal independent-code outcome checks, not reproduction by an independent researcher."
+}

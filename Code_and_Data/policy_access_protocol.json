@@ -1,0 +1,98 @@
+{
+  "status": "Reconstructed after loss of unsaved seventh-stage work; earlier execution outcomes already known; not preregistered or newly confirmatory",
+  "primary_interactions": [
+    "policy by reference/overload test load",
+    "state rule by delay0/3"
+  ],
+  "operational": {
+    "classifier_seeds": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "telemetry_train": 8192,
+    "validation": 4096,
+    "train_regime": "reference",
+    "test_regimes": [
+      "reference",
+      "overload"
+    ],
+    "delays": [
+      0,
+      3
+    ],
+    "charge": 0.01,
+    "penalty": 0.05,
+    "train_seed": "7100000+10000*seed+100*delay; validation+1",
+    "test_event_seed": "8100000+10000*seed+100*delay",
+    "policies": [
+      "local",
+      "gain_blind",
+      "gain_pruned",
+      "completion_blind",
+      "completion_state",
+      "completion_gate",
+      "completion_mean",
+      "completion_shuffled"
+    ],
+    "selection": "gate minimizes validation Brier, ties marginal; final service outcomes unused"
+  },
+  "access": {
+    "seeds": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "partitions": [
+      0.4,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "selection": "fixed hyperparameters; all groups retained; no best group selection",
+    "groups": {
+      "digits": [
+        "0::4",
+        "2::4",
+        "0::2"
+      ],
+      "dry_bean": [
+        "0:4",
+        "4:8",
+        "0:8"
+      ],
+      "wdbc": [
+        "0:10",
+        "10:20",
+        "0:20"
+      ],
+      "synthetic": [
+        "0:5",
+        "5:10",
+        "0:10"
+      ]
+    }
+  },
+  "statistics": {
+    "bootstrap": 10000,
+    "seed": 720007,
+    "unit": "paired seed; average delays within seed first",
+    "interval": "descriptive95 percentile; no domain confirmation",
+    "equivalence": "no application margin; no equivalence claim"
+  },
+  "limits": "Repeated source datasets; no measured operational access costs, new provider domain, independent person or multi-host test"
+}

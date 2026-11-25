@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "primary_rows": 1600,
+  "sensitivity_rows": 3400,
+  "service_rows": 1440,
+  "full_view_rows": 400,
+  "diagnostic_rows": 320,
+  "deduplicated_rows": 50,
+  "metric_rows_recomputed": 6890,
+  "legacy_configurations_reproduced_exactly": 40,
+  "checks": [
+    "disjoint splits",
+    "binary allocations",
+    "request budget and capacities",
+    "no inadmissible attempts by informed static policies",
+    "positive-score gain delegations",
+    "zero-budget local equivalence",
+    "oracle ceiling",
+    "exact predicted objective at least greedy",
+    "service event partitions and realized admission capacities",
+    "service output and simulated latency recomputation"
+  ]
+}

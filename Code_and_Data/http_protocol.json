@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-10-10T17:14:27.448359+00:00",
+  "timing": "Before the first prototype execution; after tuning and conditional-mechanism experiments",
+  "reason": "Make the prototype run actual refitted predictors rather than prediction replay and specify the injected overload multiplier and online policy",
+  "prototype": {
+    "transport": "Loopback HTTP JSON; three independent partner server processes with actual refitted inference, verified against frozen held-out predictions; coordinator logic in load-generator process",
+    "dataset": "digits heterogeneous seed0",
+    "rates_per_s": [
+      40,
+      160
+    ],
+    "heartbeat_seconds": [
+      0.02,
+      0.2
+    ],
+    "replicates": 3,
+    "phases_seconds": {
+      "warm": 0.5,
+      "baseline": 1,
+      "outage": 0.5,
+      "recovery": 1
+    },
+    "workers_per_partner": 2,
+    "admission_slots_per_partner": 8,
+    "service_delay_ms": [
+      15,
+      25,
+      35
+    ],
+    "deadline_ms": 100,
+    "outage_partner": 0,
+    "coordination_fault": "Separate process-kill probe for in-flight coordinator with caller timeout and local fallback",
+    "limitations": "Single-host controlled workload; service delays and outage injected, no real organizational/provider environment or authentication; timings descriptive",
+    "overload_multiplier": 4,
+    "score_policy": "Per-request highest positive gain among advertised ready providers with free slots; not the batch flow policy",
+    "records": "Providers hold full benchmark records and receive record identifiers; caller has local predictions. Ownership/access restriction is stipulated, not an observed institutional policy."
+  }
+}

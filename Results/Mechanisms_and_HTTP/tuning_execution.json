@@ -1,0 +1,8 @@
+{
+  "elapsed_s": 65.80775785446167,
+  "configurations": 40,
+  "candidates": 480,
+  "test_rows": 240,
+  "protocol_sha256": "1ed7e59f01d7bdc9183a212434aec50dd38378d69b0c1b4cff3bc8c1356fb827",
+  "note": "Equal candidate counts, not equal compute. Ten exploratory seeds, same held-out tests as fixed policies; not independent domain replication."
+}

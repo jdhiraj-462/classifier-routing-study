@@ -1,0 +1,52 @@
+{
+  "status": "Exploratory extension after prior results; reconstructed after workspace resets; not preregistered",
+  "charge": [
+    0,
+    0.01
+  ],
+  "penalty": [
+    0,
+    0.05
+  ],
+  "new_pairs": [
+    [
+      0,
+      0.05
+    ],
+    [
+      0.01,
+      0
+    ]
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "datasets": [
+    "digits",
+    "synthetic",
+    "dry_bean",
+    "wdbc"
+  ],
+  "regimes": [
+    "reference",
+    "persistent",
+    "rapid",
+    "overload"
+  ],
+  "delays": [
+    0,
+    3
+  ],
+  "inputs": "Frozen current classifier predictions, round4 telemetry rates and gate decisions",
+  "bootstrap_seed": 620006,
+  "bootstrap_replicates": 10000
+}

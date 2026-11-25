@@ -1,0 +1,9 @@
+{
+  "rows": 6480,
+  "conditions": 162,
+  "blocks": 64,
+  "seeds": 10,
+  "elapsed_s": 4.446605682373047,
+  "protocol_sha256": "6a14323d71a39edf561f34dc840d70f11ab3f8585c7407dbff24cf1313d9d8bf",
+  "source_sha256": "8ec32b18241edd4e167a3d7449d4e2e216851455a44453bf9a3986837468461c"
+}

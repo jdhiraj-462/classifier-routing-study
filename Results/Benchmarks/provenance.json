@@ -1,0 +1,12 @@
+{
+  "current_primary": "digits and synthetic retained from Results/Benchmark_Predictions; dry_bean replaced by the fully deduplicated 20-seed rerun; wdbc newly added.",
+  "historical_only": "All original duplicate-containing Dry Bean runs and the initial five-seed deduplicated check remain archived but are not used as current primary evidence.",
+  "counts": {
+    "primary": 1600,
+    "sensitivity": 3400,
+    "service": 1440,
+    "full_view": 400,
+    "diagnostics": 320
+  },
+  "merge_script_sha256": "498502cc2802f489b2165cb180925360f10ab24c39c9f106a301ca0aecc9d01c"
+}

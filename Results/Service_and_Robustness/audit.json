@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "operational_rows_recomputed": 5120,
+  "matched_previous_baseline_rows": 640,
+  "robustness_rows_independently_recomputed": 6480,
+  "interpretation": "Internal independent-code audit; not independent researcher reproduction"
+}
