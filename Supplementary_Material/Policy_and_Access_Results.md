@@ -15,7 +15,7 @@ The first execution of this extension was not saved; the results below come from
 | WDBC | reference | 4.492 [-2.834, 12.149] | 0.419 [0.178, 0.641] | 0.177 [-0.589, 1.054] |
 | WDBC | overload | 59.706 [49.576, 67.830] | 0.977 [0.527, 1.537] | -0.878 [-1.469, -0.119] |
 
-![Completion calibration](../Figures/completion_calibration.png)
+![Completion calibration](../Figures/Figure3.png)
 
 Plots pool eligible attempts within fixed probability bins for the gate, with no request-level inferential claim. policy_calibration.csv retains every policy/model/bin/load cell with counts. calibration_intervals.csv and calibration_grid.csv report seed uncertainty; grid means average delays within seed. Local-only completion calibration is undefined. policy_outcomes.csv, policy_absolute.csv, policy_paired_seeds.csv and policy_paired_intervals.csv provide all outcomes and contrasts. Changes in policy alter the selected population and congestion, precluding simple causal attribution.
 
@@ -47,7 +47,7 @@ feature_outcomes.csv, feature_paired_seeds.csv and feature_intervals.csv contain
 
 ## Gain quality and attribution
 
-![Gain calibration](../Figures/gain_calibration.png)
+![Gain calibration](../Figures/Figure2.png)
 
 Gain reliability uses realized correctness differences, not true conditional means. gain_diagnostics.csv supplies rank/precision/MAE; gain_class_strata.csv supplies class counts and local/score errors; gain_reliability.csv retains bins. decomposition.csv verifies the signed oracle-to-fitted, fitted-to-policy and noncompletion identity for all 1,280 policy rows; decomposition_intervals.csv reports uncertainty. Terms are diagnostic, can be negative, and do not identify pure estimation error or independent causal effects.
 

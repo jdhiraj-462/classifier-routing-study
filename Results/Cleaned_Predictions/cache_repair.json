@@ -1,6 +1,0 @@
-{
-  "file": "service_dry_bean_heterogeneous_11.npz",
-  "reason": "Unusable NPZ detected by the archive-integrity audit",
-  "action": "Regenerated the deterministic service cache from verified existing prediction arrays; unchanged service simulator and seed",
-  "validation": "All numeric metrics in 18 existing policy-delay rows matched within 1e-12 before replacing cache; no output table or model changed"
-}

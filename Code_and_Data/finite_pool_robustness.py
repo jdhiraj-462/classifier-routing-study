@@ -8,7 +8,7 @@ for k,a in enumerate(choices):
  for i,j in enumerate(a):
   if j>=0:Z[k,i,j]=1
 def exact(g,mask,cap):
- val=np.einsum('kij,nij->nk',Z,g);invalid=(Z.sum(1)>cap).any(1)[None,:]|(np.einsum('kij,nij->nk',Z,~mask)>0);val[invalid]=-np.inf
+ val=np.round(np.einsum('kij,nij->nk',Z,g),12);invalid=(Z.sum(1)>cap).any(1)[None,:]|(np.einsum('kij,nij->nk',Z,~mask)>0);val[invalid]=-np.inf
  return Z[val.argmax(1)]
 def greedy(g,mask,cap):
  out=np.zeros_like(g,dtype=np.int8)

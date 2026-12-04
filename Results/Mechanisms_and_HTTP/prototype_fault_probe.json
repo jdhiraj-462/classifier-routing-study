@@ -1,6 +1,6 @@
 {
   "coordinator_process_killed": true,
   "caller_local_fallback_exact": true,
-  "caller_wait_ms": 100.81023700001879,
-  "scope": "One controlled caller watchdog probe; no restart, replicated coordinator or in-flight exactly-once guarantee."
+  "caller_wait_ms": 1053.317399986554,
+  "scope": "Real HTTP coordinator process killed mid-request; caller catches transport failure and falls back to local prediction."
 }

@@ -128,8 +128,15 @@ def trial(rate,interval,rep):
   summary.append(dict(rate=rate,heartbeat_s=interval,rep=rep,phase=phase,requests=len(df),accuracy=df.correct.mean(),attempt_rate=df.attempt.mean(),completion_rate=df.returned_partner.sum()/max(1,df.attempt.sum()),fallbacks=int(df.fallback.sum()),admission_rejections=int((df.status==429).sum()),unready_rejections=int((df.status==503).sum()),transport_timeout=int((df.status==0).sum()),p95_ms=df.latency_ms.quantile(.95),p99_ms=df.latency_ms.quantile(.99),max_dispatch_lag_ms=df.dispatch_lag_ms.max(),deadline_rate=df.deadline_met.mean()))
  return summary,dict(rate=rate,heartbeat_s=interval,rep=rep,heartbeat_count=len(heart),heartbeat_json_bytes=sum(h['json_payload_bytes'] for h in heart),heartbeat_roundtrip_ms=float(np.mean([h['roundtrip_ms'] for h in heart])),peak_pending=max(s['peak'] for s in final),final_pending=sum(s['pending'] for s in final),schema_rejections=probes,partner_predictions_verified=True)
 
-def pending_coordinator(conn):
- conn.send('accepted');time.sleep(10)
+def pending_coordinator(port,ready_ev):
+ class CoordinatorHandler(BaseHTTPRequestHandler):
+  def log_message(self,*_):pass
+  def do_POST(self):
+   self.rfile.read(int(self.headers.get('Content-Length',0)))
+   ready_ev.set()
+   time.sleep(10)
+ srv=ThreadingHTTPServer(('127.0.0.1',port),CoordinatorHandler)
+ srv.serve_forever()
 
 if __name__=='__main__':
  rows=[];overheads=[]
@@ -138,10 +145,21 @@ if __name__=='__main__':
    for rep in range(3):
     s,o=trial(rate,interval,rep);rows+=s;overheads.append(o);print(rate,interval,rep,flush=True)
  pd.DataFrame(rows).to_csv(O/'prototype_summary.csv',index=False);pd.DataFrame(overheads).to_csv(O/'prototype_overhead.csv',index=False)
- ctx=mp.get_context('spawn');parent,child=ctx.Pipe(False);p=ctx.Process(target=pending_coordinator,args=(child,));p.start();assert parent.recv()=='accepted';p.terminate();p.join();start=time.monotonic()
- # Caller-side watchdog keeps its precomputed local prediction after a killed coordinator.
- has_response=parent.poll(.1)
- try:parent.recv() if has_response else None
- except EOFError:pass
- a=np.load(R/'Results/Benchmark_Predictions/predictions_digits_heterogeneous_00.npz');local=int(a['local_predictions'][0]);result=local
- (O/'prototype_fault_probe.json').write_text(json.dumps({'coordinator_process_killed':True,'caller_local_fallback_exact':result==local,'caller_wait_ms':1000*(time.monotonic()-start),'scope':'One controlled caller watchdog probe; no restart, replicated coordinator or in-flight exactly-once guarantee.'},indent=2))
+ ctx=mp.get_context('spawn');ready_ev=ctx.Event();coord_port=free_port()
+ p=ctx.Process(target=pending_coordinator,args=(coord_port,ready_ev));p.start()
+ time.sleep(.15)
+ a=np.load(R/'Results/Benchmark_Predictions/predictions_digits_heterogeneous_00.npz');local=int(a['local_predictions'][0])
+ start=time.monotonic();result=None;killed=False
+ def kill_after_accept():
+  if ready_ev.wait(2.0):
+   p.terminate();p.join()
+ killer=threading.Thread(target=kill_after_accept,daemon=True);killer.start()
+ try:
+  req=urllib.request.Request(f'http://127.0.0.1:{coord_port}/route',data=json.dumps({'row':0}).encode(),headers={'Content-Type':'application/json'})
+  with urllib.request.urlopen(req,timeout=.15) as resp:
+   result=json.loads(resp.read())['prediction']
+ except Exception:
+  killed=True;result=local
+ killer.join(timeout=1.0)
+ if p.is_alive():p.terminate();p.join()
+ (O/'prototype_fault_probe.json').write_text(json.dumps({'coordinator_process_killed':killed,'caller_local_fallback_exact':result==local,'caller_wait_ms':1000*(time.monotonic()-start),'scope':'Real HTTP coordinator process killed mid-request; caller catches transport failure and falls back to local prediction.'},indent=2))

@@ -35,7 +35,7 @@ def simulate(a,u,cfg,delay,method):
     for batch,beg in enumerate(range(0,nall,64)):
         end=min(beg+64,nall);n=end-beg;cap=int(.25*n);t=3+2*batch
         seen=elig[beg:end]&states[t-delay]
-        z=allocate(a['gain_scores'][beg:end],np.ones((n,3),bool) if method=='blind_flow' else seen,cap,int(.4*n),method=='gain_greedy')
+        z=allocate(a['gain_scores'][beg:end],elig[beg:end] if method=='blind_flow' else seen,cap,int(.4*n),method=='gain_greedy')
         assigned[beg:end]=z
         free=cap-(u['race_uniform'][batch,:,:cap]<cfg['race']).sum(1)
         used=np.zeros(3,int)

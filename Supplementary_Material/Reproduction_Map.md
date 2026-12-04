@@ -1,4 +1,4 @@
-# Evidence map for the FCDS manuscript
+# Evidence map for the manuscript
 
 | Manuscript item | Content | Source file |
 | --- | --- | --- |
