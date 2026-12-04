@@ -1,9 +1,0 @@
-{
-  "rows": 10240,
-  "conditions": 128,
-  "seeds": 20,
-  "elapsed_s": 5.491866827011108,
-  "protocol_sha256": "1ed7e59f01d7bdc9183a212434aec50dd38378d69b0c1b4cff3bc8c1356fb827",
-  "analytic_specialized_zero_outage_zero_noise_regret_per_request": 0.125,
-  "interpretation": "Designed disjoint two-request two-partner bottlenecks, not observed independent service domains. Exact selection exhaustively enumerates the nine possible request choices."
-}

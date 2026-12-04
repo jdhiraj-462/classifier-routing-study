@@ -1,7 +1,0 @@
-,digits,dry_bean,synthetic,wdbc
-spearman,0.3382,0.0926,0.2014,0.1252
-mae,0.3808,0.0753,0.4788,0.1035
-positive_precision,0.3041,0.0661,0.3115,0.039
-positive_recall,0.9838,0.6767,0.9309,0.5832
-near_zero_fraction,0.246,0.9478,0.28,0.8932
-calibration_gap,0.0339,0.0065,0.0276,0.0277

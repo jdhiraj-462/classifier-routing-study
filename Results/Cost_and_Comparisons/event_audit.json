@@ -1,8 +1,0 @@
-{
-  "status": "passed",
-  "new_rows_reconstructed": 5120,
-  "maximum_absolute_error": 1.4210854715202004e-14,
-  "budget_capacity_assignment_checks": true,
-  "source": "saved sixth-stage assigned/status/latency arrays and declared classifier labels",
-  "independent_researcher": false
-}
